@@ -17,10 +17,15 @@
       rel="stylesheet"
     />
     <!-- --favicon-- -->
-    <link rel="shortcut icon" href="./Image/Thuc/anh_chinh_4-removebg-preview.png" type="image/x-icon">
+    <link
+      rel="shortcut icon"
+      href="./Image/Thuc/anh_chinh_4-removebg-preview.png"
+      type="image/x-icon"
+    />
     <!-- Stylesheets -->
     <link rel="stylesheet" href="./css.css/reset.css" />
     <link rel="stylesheet" href="./css.css/style.css" />
+    <script src="main.js" defer></script>
   </head>
   <body>
     <!-- ══════════════════════════════════════════
@@ -71,8 +76,10 @@
               <span>Thuc</span>
             </h1>
 
-            <p class="hero__greeting">  Hello <br>
-            <span id="greeting"></span> </p>
+            <p class="hero__greeting">
+              Hello <br />
+              <span id="greeting"></span>
+            </p>
 
             <p class="hero__subtitle">
               I turn messy data and underperforming campaigns into clear,
@@ -336,7 +343,12 @@
                   <span class="project-card__tech-badge">Planning</span>
                   <span class="project-card__tech-badge">Report</span>
                 </div>
-                <a href="./diag_project.html" class="project-card__link" target="_blank">View Project →</a>
+                <a
+                  href="./diag_project.html"
+                  class="project-card__link"
+                  target="_blank"
+                  >View Project →</a
+                >
               </div>
             </article>
             <!-- <---------End Diag Medical Center -------------/> -->
@@ -365,7 +377,9 @@
                   <span class="project-card__tech-badge">Facebook Ads</span>
                   <!-- <span class="project-card__tech-badge">Firebase</span> -->
                 </div>
-                <a href="./hmk.html" class="project-card__link"  target="_blank">View Project →</a>
+                <a href="./hmk.html" class="project-card__link" target="_blank"
+                  >View Project →</a
+                >
               </div>
             </article>
             <!-- <--------- End HMK -------------/> -->
@@ -392,7 +406,12 @@
                   <span class="project-card__tech-badge">B2B Ads</span>
                   <!-- <span class="project-card__tech-badge"></span> -->
                 </div>
-                <a href="./asahi.html" class="project-card__link"  target="_blank">View Project →</a>
+                <a
+                  href="./asahi.html"
+                  class="project-card__link"
+                  target="_blank"
+                  >View Project →</a
+                >
               </div>
             </article>
             <!-- <--------- End Asahi -------------/> -->
@@ -418,7 +437,12 @@
                   <span class="project-card__tech-badge">Storybook</span>
                   <span class="project-card__tech-badge">CSS Variables</span>
                 </div>
-                <a href="./khobkhun.html" class="project-card__link"  target="_blank">View Project →</a>
+                <a
+                  href="./khobkhun.html"
+                  class="project-card__link"
+                  target="_blank"
+                  >View Project →</a
+                >
               </div>
             </article>
             <!-- <--------- End Khob Khun -------------/> -->
@@ -568,10 +592,10 @@
                     ></path>
                   </svg>
                 </a>
-
-      
               </div>
             </div>
+
+            <!-- ----------- Contact Information  -------------------- -->
 
             <div class="form" role="form" aria-label="Contact form">
               <div class="form__row">
@@ -664,64 +688,64 @@
 
     <!-- ── JS: Mobile nav toggle ──────────────── -->
     <script>
-      const toggle = document.getElementById("navToggle");
-      const menu = document.getElementById("navMenu");
+        const toggle = document.getElementById("navToggle");
+        const menu = document.getElementById("navMenu");
 
-      toggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", isOpen);
-      });
-
-      // Close menu when a link is clicked
-      menu.querySelectorAll(".navbar__link").forEach((link) => {
-        link.addEventListener("click", () => {
-          menu.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", () => {
+          const isOpen = menu.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", isOpen);
         });
-      });
 
-      // Highlight active nav link on scroll
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".navbar__link");
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              navLinks.forEach((link) => {
-                link.style.color =
-                  link.getAttribute("href") === "#" + entry.target.id
-                    ? "var(--color-accent)"
-                    : "";
-              });
-            }
+        // Close menu when a link is clicked
+        menu.querySelectorAll(".navbar__link").forEach((link) => {
+          link.addEventListener("click", () => {
+            menu.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
           });
-        },
-        { rootMargin: "-40% 0px -50% 0px" },
-      );
+        });
 
-      sections.forEach((s) => observer.observe(s));
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".navbar__link");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                navLinks.forEach((link) => {
+                  link.style.color =
+                    link.getAttribute("href") === "#" + entry.target.id
+                      ? "var(--color-accent)"
+                      : "";
+                });
+              }
+            });
+          },
+          { rootMargin: "-40% 0px -50% 0px" },
+        );
+
+        sections.forEach((s) => observer.observe(s));
+      </>
+
+      <!-- // Câu chào người xem -->
+      <script>
+        function getGreeting() {
+          const hour = new Date().getHours();
+          if (hour >= 5 && hour < 12) {
+            return "Good morning! ☀️ Have a great day ahead!";
+          } else if (hour >= 12 && hour < 14) {
+            return "Good afternoon! 🌤️ Hope you're having a productive day!";
+          } else if (hour >= 14 && hour < 18) {
+            return "Good afternoon! 🌇 Keep the momentum going!";
+          } else if (hour >= 18 && hour < 22) {
+            return "Good evening! 🌙 Thanks for stopping by!";
+          } else {
+            return "Burning the midnight oil? 🌌 Thanks for visiting this late!";
+          }
+        }
+
+        document.getElementById("greeting").textContent = getGreeting();
     </script>
-    <!-- // Câu chào người xem -->
-    <script>
-    function getGreeting() {
-      const hour = new Date().getHours();
-     if (hour >= 5 && hour < 12) {
-      return "Good morning! ☀️ Have a great day ahead!";
-    } else if (hour >= 12 && hour < 14) {
-      return "Good afternoon! 🌤️ Hope you're having a productive day!";
-    } else if (hour >= 14 && hour < 18) {
-      return "Good afternoon! 🌇 Keep the momentum going!";
-    } else if (hour >= 18 && hour < 22) {
-      return "Good evening! 🌙 Thanks for stopping by!";
-    } else {
-      return "Burning the midnight oil? 🌌 Thanks for visiting this late!";
-    }
-  }
-
-    document.getElementById("greeting").textContent = getGreeting();
-  </script>
-  <!-- //End Câu chào người xem -->
-</body>
+    <!-- //End Câu chào người xem -->
   </body>
 </html>
